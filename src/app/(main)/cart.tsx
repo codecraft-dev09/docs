@@ -1,6 +1,6 @@
 import { Image } from "expo-image";
 import { router } from "expo-router";
-import { useState } from "react";
+import { useMemo, useState } from "react";
 import { FlatList, Pressable, StyleSheet, Text, View } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 
@@ -8,7 +8,10 @@ import { useCart } from "@/features/cart/cart-context";
 
 export default function CartScreen() {
   const { items, remove, clear } = useCart();
-  const total = items.reduce((sum, product) => sum + product.price, 0);
+  const total = useMemo(
+    () => items.reduce((sum, product) => sum + product.price, 0),
+    [items],
+  );
   const [orderPlaced, setOrderPlaced] = useState(false);
   const checkout = () => {
     clear();
@@ -28,11 +31,13 @@ export default function CartScreen() {
           <Text style={styles.emptyTitle}>
             {orderPlaced ? "Order placed!" : "Your cart is empty"}
           </Text>
+
           <Text style={styles.muted}>
             {orderPlaced
               ? "Thanks — your demo order is confirmed."
               : "Add a product to get started."}
           </Text>
+
           <Pressable
             style={styles.button}
             onPress={() => router.replace("/(main)/(tabs)/products")}

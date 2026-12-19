@@ -31,7 +31,7 @@ export default function AppTabs() {
 
       <NativeTabs.Trigger name="products">
         <NativeTabs.Trigger.Label>Products</NativeTabs.Trigger.Label>
-        <NativeTabs.Trigger.Icon sf="bag" />
+        <NativeTabs.Trigger.Icon sf="bag" md="shopping_bag" />
       </NativeTabs.Trigger>
     </NativeTabs>
   );

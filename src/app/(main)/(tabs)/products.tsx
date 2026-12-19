@@ -10,6 +10,7 @@ import {
 } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 
+import { useCart } from "@/features/cart/cart-context";
 import { getProducts } from "@/features/products/api";
 import { ProductCard } from "@/features/products/components/product-card";
 import type { Product } from "@/features/products/types";
@@ -18,6 +19,7 @@ export default function ProductsScreen() {
   const [products, setProducts] = useState<Product[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
+  const { items } = useCart();
 
   useEffect(() => {
     async function loadProducts() {
@@ -47,7 +49,7 @@ export default function ProductsScreen() {
           onPress={() => router.push("/cart")}
           style={styles.cartButton}
         >
-          <Text style={styles.cartText}>Cart</Text>
+          <Text style={styles.cartText}>Cart ({items.length})</Text>
         </Pressable>
       </View>
 
